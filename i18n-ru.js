@@ -42,7 +42,6 @@ window.I18N_RU = {
   "hero.insetCaption": "Мастерская рукоделия",
   "hero.stamp": "С 1997 года",
   "hero.location": "Бина, Баку",
-  "hero.scroll": "Прокрутите вниз",
 
   "marquee.1": "С 1997 года",
   "marquee.2": "53 места проживания",

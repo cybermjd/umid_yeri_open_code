@@ -42,7 +42,6 @@ window.I18N_EN = {
   "hero.insetCaption": "Craft workshop",
   "hero.stamp": "Since 1997",
   "hero.location": "Binə, Baku",
-  "hero.scroll": "Scroll down",
 
   "marquee.1": "Since 1997",
   "marquee.2": "53 places to live",

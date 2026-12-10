@@ -1147,45 +1147,6 @@ html[data-theme="light"] .logo-for-light {
   color: var(--accent);
 }
 
-.scroll-cue {
-  position: absolute;
-  left: 50%;
-  bottom: 1.6rem;
-  z-index: 2;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .55rem;
-  color: var(--muted-2);
-  font-size: .6rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  transition: color var(--t);
-}
-
-.scroll-cue:hover {
-  color: var(--accent);
-}
-
-.scroll-line {
-  width: 1px;
-  height: 34px;
-  background: var(--line-strong);
-  overflow: hidden;
-  position: relative;
-}
-
-.scroll-line::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  transform: translateY(-100%);
-  animation: scrollLine 2.2s ease-in-out infinite;
-}
-
 @keyframes scrollLine {
   0% {
     transform: translateY(-100%);
@@ -3999,10 +3960,6 @@ html.js [data-reveal].is-visible {
     right: -55vw;
   }
 
-  .scroll-cue {
-    display: none;
-  }
-
   .about-media {
     max-width: 640px;
   }
@@ -4666,9 +4623,5 @@ html.js [data-reveal].is-visible {
 
   .marquee {
     animation: none;
-  }
-
-  .scroll-line::after {
-    display: none;
   }
 }

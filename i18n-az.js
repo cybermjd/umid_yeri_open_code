@@ -42,7 +42,6 @@ window.I18N_AZ = {
   "hero.insetCaption": "Əl işləri emalatxanası",
   "hero.stamp": "1997-ci ildən",
   "hero.location": "Binə qəsəbəsi, Bakı",
-  "hero.scroll": "Aşağı sürüşdürün",
 
   "marquee.1": "1997-ci ildən",
   "marquee.2": "53 yaşayış yeri",
