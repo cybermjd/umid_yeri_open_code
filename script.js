@@ -367,6 +367,22 @@
     openDialog(donationDialog);
   }
 
+  function buildDonationMessage(amount) {
+    return [
+      '*' + tr('donation.waTitle') + '*',
+      '',
+      tr('donation.waAmount') + ': ' + amount + ' \u20BC',
+      '',
+      tr('donation.waNote')
+    ].join('\n');
+  }
+
+  function openDonationWhatsApp(amount) {
+    var message = buildDonationMessage(amount);
+    openPreparedLink('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message), true);
+    showToast(tr('toast.donation'));
+  }
+
   /* ---------------- support tabs ---------------- */
   function setSupportTab(name, focusTab) {
     var tabs = $$('.support-tab[data-tab-target]');
@@ -1043,17 +1059,14 @@
     var innerImg = item.querySelector('img');
     var full = item.getAttribute('data-full') || (innerImg ? innerImg.getAttribute('src') : '');
     var caption = textOf(item.querySelector('.gallery-overlay strong'));
-    var credit = item.getAttribute('data-credit') || '';
     var image = $('#lightboxImage');
     var captionEl = $('#lightboxCaption');
-    var creditEl = $('#lightboxCredit');
     var counter = $('#lightboxCounter');
     if (image && full) {
       image.src = full;
       image.alt = innerImg ? innerImg.getAttribute('alt') : caption;
     }
     if (captionEl) captionEl.textContent = caption;
-    if (creditEl) creditEl.textContent = credit ? '© ' + credit : '';
     if (counter) counter.textContent = (lightboxIndex + 1) + ' / ' + lightboxItems.length;
   }
 
@@ -1121,85 +1134,26 @@
     if (searchResults) searchResults.setAttribute('aria-label', tr('search.title'));
   });
 
-  /* ---------------- custom cursor ---------------- */
-  function initCursor() {
-    if (reducedMotion || !window.matchMedia) return;
-    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    if (!finePointer.matches) return;
-
-    var dot = document.createElement('div');
-    var ring = document.createElement('div');
-    dot.className = 'cursor-dot';
-    ring.className = 'cursor-ring';
-    dot.setAttribute('aria-hidden', 'true');
-    ring.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
-    document.documentElement.classList.add('has-custom-cursor');
-
-    var pointerX = -100;
-    var pointerY = -100;
-    var ringX = -100;
-    var ringY = -100;
-    var visible = false;
-    var interactiveSelector = 'a, button, [role="button"], input, select, textarea, label, summary';
-
-    function placeDot() {
-      dot.style.transform = 'translate3d(' + pointerX + 'px,' + pointerY + 'px,0)';
-    }
-    function show() {
-      if (visible) return;
-      visible = true;
-      document.documentElement.classList.add('is-pointer-visible');
-    }
-    function hide() {
-      if (!visible) return;
-      visible = false;
-      document.documentElement.classList.remove('is-pointer-visible');
-      ring.classList.remove('is-hover', 'is-down');
-    }
-    function onMove(event) {
-      if (event.pointerType && event.pointerType !== 'mouse') return;
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      if (!visible) {
-        ringX = pointerX;
-        ringY = pointerY;
-      }
-      placeDot();
-      show();
-    }
-    function onOver(event) {
-      var target = event.target;
-      if (!target || !target.closest) return;
-      ring.classList.toggle('is-hover', !!target.closest(interactiveSelector));
-    }
-    function tick() {
-      ringX += (pointerX - ringX) * 0.18;
-      ringY += (pointerY - ringY) * 0.18;
-      ring.style.transform = 'translate3d(' + ringX.toFixed(2) + 'px,' + ringY.toFixed(2) + 'px,0)';
-      window.requestAnimationFrame(tick);
-    }
-
-    document.addEventListener('pointermove', onMove, { passive: true });
-    document.addEventListener('pointerover', onOver, { passive: true });
-    document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
-    document.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
-    document.documentElement.addEventListener('mouseleave', hide);
-    window.addEventListener('blur', hide);
-    $$('iframe').forEach(function (frame) {
-      frame.addEventListener('mouseenter', hide);
-      frame.addEventListener('mouseleave', show);
-    });
-    placeDot();
-    window.requestAnimationFrame(tick);
-  }
-
   /* ---------------- init ---------------- */
   function initDonationButtons() {
     $$('[data-open-donation]').forEach(function (btn) {
       btn.addEventListener('click', openDonation);
     });
+
+    var cardSubmit = $('[data-donation-submit="card"]');
+    if (cardSubmit) {
+      cardSubmit.addEventListener('click', function () {
+        openDonationWhatsApp(supportValue);
+      });
+    }
+
+    var modalSubmit = $('[data-donation-submit="modal"]');
+    if (modalSubmit) {
+      modalSubmit.addEventListener('click', function () {
+        openDonationWhatsApp(modalValue);
+        closeDialog(donationDialog);
+      });
+    }
   }
 
   function initMisc() {

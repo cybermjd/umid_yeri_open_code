@@ -180,77 +180,6 @@ body.is-locked {
   color: #fff7ec;
 }
 
-/* ---------------- custom cursor ---------------- */
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 3000;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 180ms ease;
-}
-
-.cursor-dot {
-  width: 5px;
-  height: 5px;
-  margin: -2.5px 0 0 -2.5px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.cursor-ring {
-  width: 30px;
-  height: 30px;
-  margin: -15px 0 0 -15px;
-}
-
-.cursor-ring::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  opacity: .55;
-  transition: transform 240ms cubic-bezier(.2, .7, .2, 1), background-color 240ms ease, opacity 240ms ease;
-}
-
-.cursor-ring.is-hover::before {
-  transform: scale(1.5);
-  background: var(--accent-soft);
-  opacity: .95;
-}
-
-.cursor-ring.is-down::before {
-  transform: scale(.78);
-}
-
-html.is-pointer-visible .cursor-dot,
-html.is-pointer-visible .cursor-ring {
-  opacity: 1;
-}
-
-html.has-custom-cursor,
-html.has-custom-cursor * {
-  cursor: none !important;
-}
-
-@media (max-width: 760px),
-(hover: none),
-(pointer: coarse) {
-
-  html.has-custom-cursor,
-  html.has-custom-cursor * {
-    cursor: auto !important;
-  }
-
-  .cursor-dot,
-  .cursor-ring {
-    display: none !important;
-  }
-}
-
 h1,
 h2,
 h3,
@@ -713,10 +642,6 @@ html[data-theme="light"] .logo-for-light {
   display: flex;
   align-items: center;
   gap: .5rem;
-  margin-left: 0;
-}
-
-.main-nav+.header-actions {
   margin-left: 0;
 }
 
@@ -2371,7 +2296,7 @@ html[data-theme="light"] .logo-for-light {
 
 .press-item {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr) 130px;
+  grid-template-columns: 92px minmax(0, 1fr);
   gap: 1rem;
   align-items: baseline;
   padding: 1.1rem 0;
@@ -2397,7 +2322,7 @@ html[data-theme="light"] .logo-for-light {
   color: var(--text-strong);
 }
 
-.press-item:hover .press-source {
+.press-item:hover .press-title {
   color: var(--accent);
 }
 
@@ -3156,6 +3081,43 @@ html[data-theme="light"] .site-footer {
   font-size: .65rem;
 }
 
+/* Platform brand colors on social hover */
+.social-link[href*="facebook.com"]:hover,
+.social-btn[href*="facebook.com"]:hover,
+.footer-socials a[href*="facebook.com"]:hover,
+.newsletter-socials .btn[href*="facebook.com"]:hover {
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #fff;
+}
+
+.social-link[href*="instagram.com"]:hover,
+.social-btn[href*="instagram.com"]:hover,
+.footer-socials a[href*="instagram.com"]:hover,
+.newsletter-socials .btn[href*="instagram.com"]:hover {
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7);
+  border-color: transparent;
+  color: #fff;
+}
+
+.social-link[href*="youtube.com"]:hover,
+.social-btn[href*="youtube.com"]:hover,
+.footer-socials a[href*="youtube.com"]:hover,
+.newsletter-socials .btn[href*="youtube.com"]:hover {
+  background: #ff0000;
+  border-color: #ff0000;
+  color: #fff;
+}
+
+.social-link[href*="tiktok.com"]:hover,
+.social-btn[href*="tiktok.com"]:hover,
+.footer-socials a[href*="tiktok.com"]:hover,
+.newsletter-socials .btn[href*="tiktok.com"]:hover {
+  background: linear-gradient(135deg, #25f4ee 0%, #010101 48%, #fe2c55 100%);
+  border-color: #010101;
+  color: #fff;
+}
+
 /* =========================================================
    Dialogs
    ========================================================= */
@@ -3741,11 +3703,6 @@ dialog::backdrop {
   font-size: 1.05rem;
 }
 
-.lightbox-credit {
-  color: rgba(242, 236, 223, .5);
-  font-size: .64rem;
-}
-
 .lightbox-close {
   position: absolute;
   top: 1.2rem;
@@ -3914,7 +3871,7 @@ html.js [data-reveal].is-visible {
   }
 
   .press-item {
-    grid-template-columns: 80px minmax(0, 1fr) 110px;
+    grid-template-columns: 80px minmax(0, 1fr);
   }
 }
 
@@ -4228,21 +4185,14 @@ html.js [data-reveal].is-visible {
     gap: .4rem;
   }
 
-  .btn-donate span {
-    display: none;
-  }
-
   .btn-donate {
-    width: 42px;
-    height: 42px;
-    min-height: 42px;
-    padding: 0;
-    border-radius: 50%;
-  }
-
-  .btn-donate .icon {
-    width: 18px;
-    height: 18px;
+    width: auto;
+    height: auto;
+    min-height: 38px;
+    padding: .58rem .85rem;
+    border-radius: 999px;
+    font-size: .73rem;
+    white-space: nowrap;
   }
 
   h1 {
@@ -4588,8 +4538,8 @@ html.js [data-reveal].is-visible {
   }
 
   .btn-donate {
-    width: 38px;
-    height: 38px;
+    min-height: 36px;
+    padding-inline: .7rem;
   }
 
   .theme-switch {
