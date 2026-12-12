@@ -2220,6 +2220,10 @@ html[data-theme="light"] .logo-for-light {
   transition: transform 900ms cubic-bezier(.2, .7, .2, 1), filter var(--t);
 }
 
+.gallery-item--top img {
+  object-position: 50% 0;
+}
+
 .gallery-item::after {
   content: "";
   position: absolute;
