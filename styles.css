@@ -3089,15 +3089,19 @@ html[data-theme="light"] .site-footer {
   background: #1877f2;
   border-color: #1877f2;
   color: #fff;
+  transform: scale(1.1);
+  transition: transform .8s;
 }
 
 .social-link[href*="instagram.com"]:hover,
 .social-btn[href*="instagram.com"]:hover,
 .footer-socials a[href*="instagram.com"]:hover,
 .newsletter-socials .btn[href*="instagram.com"]:hover {
-  background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7);
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #8228d7);
   border-color: transparent;
   color: #fff;
+  transform: scale(1.1);
+  transition: transform .8s;
 }
 
 .social-link[href*="youtube.com"]:hover,
@@ -3107,6 +3111,8 @@ html[data-theme="light"] .site-footer {
   background: #ff0000;
   border-color: #ff0000;
   color: #fff;
+  transform: scale(1.1);
+  transition: transform .8s;
 }
 
 .social-link[href*="tiktok.com"]:hover,
@@ -3116,6 +3122,8 @@ html[data-theme="light"] .site-footer {
   background: linear-gradient(135deg, #25f4ee 0%, #010101 48%, #fe2c55 100%);
   border-color: #010101;
   color: #fff;
+  transform: scale(1.1);
+  transition: transform .8s;
 }
 
 /* =========================================================

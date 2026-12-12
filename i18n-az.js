@@ -32,7 +32,7 @@ window.I18N_AZ = {
   "theme.dark": "Qaranlıq rejim",
 
   "hero.eyebrow": "1997-ci ildən bəri · Azərbaycanın ilk uşaq sığınacağı",
-  "hero.title": "Hər uşağın bir <em>ümid yeri</em> var.",
+  "hero.title": "Hər uşağın bir <em>&quot;Ümid Yeri&quot;</em> var.",
   "hero.lead": "Valideyn himayəsindən məhrum olan uşaqlar üçün təhlükəsiz ev, davamlı təhsil və gələcəyə inam. Biz 30 ildir onların yanındayıq.",
   "hero.secondary": "İşimizlə tanış ol",
   "hero.stat1": "il qayğı",

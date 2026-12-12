@@ -32,7 +32,7 @@ window.I18N_EN = {
   "theme.dark": "Dark mode",
 
   "hero.eyebrow": "Since 1997 · Azerbaijan's first children's shelter",
-  "hero.title": "Every child has a <em>place of hope</em>.",
+  "hero.title": "Every child has a <em>&quot;Ümid Yeri&quot;</em>.",
   "hero.lead": "A safe home, continuous education and confidence in the future for children deprived of parental care. We have stood by them for 30 years.",
   "hero.secondary": "Explore our work",
   "hero.stat1": "years of care",
